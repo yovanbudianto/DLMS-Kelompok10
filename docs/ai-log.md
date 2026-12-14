@@ -1,0 +1,18 @@
+# Log Penggunaan AI (AI Usage Log)
+
+**Proyek:** DLMS (Digital Library Management System)  
+**Tim:** Kelompok 10, Fakultas Teknik, Universitas Widya Mandala Surabaya
+
+Dokumen ini mencatat penggunaan alat bantu AI selama pengembangan proyek DLMS secara transparan. Setiap keluaran AI ditinjau, disesuaikan dengan aturan bisnis kelompok, dan diuji sebelum dimasukkan ke repository.
+
+| No | Minggu | Anggota | Alat AI | Kategori Bantuan | Ringkasan Penggunaan | Tindak Lanjut & Verifikasi Tim |
+|---:|---|---|---|---|---|---|
+| 1 | Minggu 1 | Bendictus Rendra A.P.P | GitHub Copilot / ChatGPT | Boilerplate & Referensi Arsitektur | Diskusi pola struktur folder Go tanpa *circular import* (*Concepts + Syncs*) dan penyusunan kerangka awal `docker-compose.yml` untuk PostgreSQL 16. | Tim menentukan sendiri pemisahan 9 concept, aturan dependency, dan konfigurasi port/volume lokal. |
+| 2 | Minggu 2 | Fino Teguh Y | ChatGPT | Drafting Skema & OpenAPI | Membantu menyusun kerangka awal `docs/openapi.yaml` untuk endpoint katalog dan tag berdasarkan rancangan endpoint tim. | Seluruh path, status HTTP, skema respons, dan validasi disesuaikan manual agar cocok dengan implementasi Go. |
+| 3 | Minggu 2 | Zagar Nasrullah | GitHub Copilot | Scaffolding UI & TypeScript | Autocomplete tipe TypeScript untuk response API di `frontend/src/lib/` dan konfigurasi awal `rewrites` di `next.config.ts`. | Integrasi state autentikasi, tema terang/gelap, dan layout halaman dikerjakan dan diuji manual di browser. |
+| 4 | Minggu 3 | Yovan Budianto T | ChatGPT | Validasi & Regex | Membantu memeriksa pola validasi struktur NIK 16 digit (kode provinsi & tanggal lahir +40 untuk perempuan) serta fungsi kompresi canvas gambar di browser. | Diuji ulang dengan berbagai kasus NIK valid/tidak valid serta batas ukuran foto 2 MB dan resolusi minimal 300px. |
+| 5 | Minggu 3 | Bendictus Rendra A.P.P | ChatGPT | Debugging Concurrency & SQL | Konsultasi penulisan query migrasi SQL (`00003`–`00005`) dan pencegahan race condition saat promosi antrean reservasi (`ExpireStaleHolds`). | Ditulis ulang agar sesuai skema `goose`, lalu diverifikasi lewat `holds_test.go` dan `verification_test.go`. |
+| 6 | Minggu 4 | Fino Teguh Y | ChatGPT | Debugging Konfigurasi | Mencari penyebab upload PDF e-book > 10 MB gagal melalui proxy Next.js; diarahkan untuk mengatur `proxyClientMaxBodySize: "16mb"`. | Diuji langsung dengan unggah PDF e-book dan validasi magic bytes `%PDF-` + `%%EOF` di backend Go. |
+| 7 | Minggu 5 | Zagar Nasrullah | Antigravity / Copilot | CSS & Perbaikan ESLint | Membantu perbaikan peringatan ESLint `react-hooks/set-state-in-effect` pada komponen `ScrollReveal` serta penyesuaian CSS `@media print` untuk cetak laporan admin. | Diuji ulang dengan `npm run lint`, `npx tsc --noEmit`, dan `npm run build` hingga nol error. |
+| 8 | Minggu 6 | Fino Teguh Y | Antigravity | Troubleshooting Git & Deployment | Membantu mendiagnosis error `HTTP 413 Payload Too Large` saat push ke server Git kampus (disebabkan riwayat commit lama yang menyimpan cache build) dan langkah pembersihan dengan *orphan branch*, serta pengecekan konfigurasi `API_INTERNAL_URL` di Vercel. | Eksekusi push ke `git-eng` & GitHub dilakukan dan dicek langsung oleh tim; seluruh konfigurasi secret production diatur manual. |
+| 9 | Minggu 6 | Fino Teguh Y & Bendictus Rendra A.P.P | Antigravity | Scaffolding Unit Test & API Test | Membantu membuat kerangka file `*_test.go` untuk 9 concept (`internal/concepts/*`) dan HTTP handler test (`internal/api/server_test.go`). | Seluruh test dijalankan lokal dengan `go test -v` dan dicek coverage-nya (`62.0%` concept+sync, `76.2%` API handler); kasus uji disesuaikan dengan aturan bisnis DLMS. |
